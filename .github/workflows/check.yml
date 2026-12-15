@@ -20,6 +20,12 @@ jobs:
           await p.goto('file://'+process.cwd()+'/index.html')
           const click=x=>p.getByText(x,{exact:false}).first().click({timeout:5000})
           const shot=async n=>{await p.waitForTimeout(600);await p.screenshot({path:'preview/'+n+'.png',fullPage:true})}
+          p.setDefaultTimeout(5000)
+          const theme=()=>p.locator('.swatch').click()
+          const check=async color=>{if(await p.evaluate(()=>document.documentElement.style.getPropertyValue('--accent'))!==color)throw Error('theme mismatch')}
+          await theme();await shot('palette');await click('海岸蓝');await check('#2558dc');await click('取消');await check('#a4e5b4')
+          await theme();await p.locator('#palette input').first().fill('#542385');await p.locator('#palette input').last().fill('#ffbbaa');await click('保存配色');await p.reload();await check('#542385')
+          await theme();await click('恢复默认');await click('保存配色');await p.reload();await check('#a4e5b4')
           await shot(1);await click('开启逃离');await shot(2);await click('抽取我的');await shot(3);await click('点击揭晓');await shot('result');await click('就去这里');await shot(4);await click('生成我的');await shot(5);await click('费用明细');await click('关闭');await p.locator('.line button').last().click({timeout:3000});await click('省 ¥50');await click('保存这次');await p.waitForTimeout(2400);await shot(6);await p.reload();await click('我的票夹');await click('查看与编辑');console.log(await p.locator('main').innerText());await b.close()
           })().catch(e=>{console.error(e);process.exit(1)})
           JS

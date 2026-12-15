@@ -1,9 +1,40 @@
 <!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1, viewport-fit=cover"><title>逃离计划 ESCAPE · 周末旅行盲盒</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#e2ebfa;color:#142443;font:15px Arial,"PingFang SC","Microsoft Yahei",sans-serif}main{max-width:450px;background:#f6f9ff;margin:auto;min-height:100dvh;padding:0 21px 20px;box-shadow:0 0 60px #18392d22;overflow:clip}button,input,select{font:inherit;color:inherit;cursor:pointer;border:none;background:none;padding:0;accent-color:#2558dc}button{font-weight:bold;min-height:38px}button:hover{filter:brightness(.91)}button:active{transform:scale(.98)}header,.row,nav,.cta{display:flex;justify-content:space-between;align-items:center;gap:8px}header{height:66px;border-bottom:1px solid #ccd8ed}strong{color:#2558dc;font:bold italic 25px Arial;letter-spacing:-1.4px}small,.en{font:bold 11px monospace;letter-spacing:1px}.en{color:#2558dc;margin-top:23px}h1,h2,h3,p{margin:0}h1{font-size:clamp(36px,11vw,49px);letter-spacing:-2px;line-height:1.1;margin:9px 0 13px;font-weight:900}h2{font-size:30px;letter-spacing:-1px;margin:8px 0 14px}h3{font-size:17px;margin:17px 0 10px}p{color:#52637c;line-height:1.65;font-size:14px}i{color:#2558dc;font-style:normal}.scene{width:100%;display:block;border-radius:12px}.hero{margin:17px 0 0;position:relative}.stamp{position:absolute;right:12px;top:14px;transform:rotate(13deg);border:4px double;border-radius:50%;width:74px;height:74px;display:grid;place-content:center;text-align:center;color:#214fc4;font:bold 11px/1.5 monospace;background:#ffffffdd}.cta{background:#2558dc;color:white;width:100%;padding:16px 20px;font-size:17px;border-radius:12px;margin:16px 0 8px;min-height:56px}.reveal{touch-action:pan-y}.cta b{font-size:21px;color:#ffce60}.tiles{display:flex;gap:9px}.tiles button{flex:1;text-align:left;font-size:13px}.tiles svg{margin-bottom:7px;border-radius:7px}nav{border-top:1px solid #ccd8ed;margin-top:21px;padding:9px 12px 0}nav button{font-size:14px}nav .hot,.link{color:#2558dc}.link{font-size:14px}select,input[type=date],.pill{border:1px solid #ccd8ed;padding:9px 10px;border-radius:9px;background:#ffffff;font-size:14px;min-width:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.on{background:#2558dc;color:white;border-color:#2558dc}.range{width:100%;margin:8px 0}.box,.ticket{padding:17px;background:#ffffff;border-radius:13px;margin:15px 0;border:1px solid #ccd8ed}.ticket{padding:0;overflow:hidden;box-shadow:0 9px 14px #45371c0c;animation:pop .48s ease-out}.ticket .scene{border-radius:0}.pad{padding:17px}.tear{border-bottom:2px dashed #ccd8ed;position:relative}.tear:before,.tear:after{content:'';position:absolute;width:20px;height:20px;bottom:-11px;border-radius:50%;background:#f6f9ff;left:-10px}.tear:after{left:auto;right:-10px}.bar{width:108px;height:27px;background:repeating-linear-gradient(90deg,#142443 0 2px, transparent 2px 5px,#142443 5px 6px,transparent 6px 8px,#142443 8px 12px,transparent 12px 14px)}.center{text-align:center}.big{font-size:28px;font-weight:900}.track{height:8px;border-radius:6px;background:#e2ebfa;overflow:hidden;margin:12px 0}.line{border-bottom:1px solid #ccd8ed;padding:12px 0}.line p{font-size:13px}.line b{font-size:15px}.line button{min-width:30px}.wide{width:100%}dialog{width:min(90vw,390px);border:none;border-radius:18px;background:#f6f9ff;color:inherit;padding:22px}dialog::backdrop{background:#122e2690}#note{position:fixed;bottom:35px;left:50%;transform:translateX(-50%);background:#142443;color:white;padding:12px 19px;border-radius:25px;white-space:nowrap;z-index:5}#note:empty{display:none}@keyframes pop{from{opacity:.2;transform:translateY(15px) rotate(-3deg)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}@media(min-width:600px){main{margin:24px auto;min-height:calc(100dvh - 48px);border-radius:22px}}
+:root{--ink:#172b26;--label:color-mix(in srgb,var(--accent) 27%,#08251f);--paper:color-mix(in srgb,var(--bg) 18%,white);--edge:color-mix(in srgb,var(--bg) 20%,#d4dfdc)}
+body{background:color-mix(in srgb,var(--bg) 55%,white);color:var(--ink)}
+main,dialog,.tear:before,.tear:after{background:var(--paper)}
+h1{font-size:42px}strong,h1,h2,small,.en{letter-spacing:0}
+header{gap:5px;border-color:var(--edge)}header small{margin-right:auto}
+button,input,select{accent-color:var(--label)}
+strong,.en,.link,nav .hot,i,.stamp{color:var(--label)}
+p{color:#475c55}
+.pill,.ticket,.box,.line,nav,.tear,input[type=date]{border-color:var(--edge)}
+.cta,.on{background:var(--accent);color:var(--on);border-color:var(--accent)}
+.cta b{color:inherit}
+.swatch{display:inline-flex;align-items:center;gap:6px;padding:0 9px;background:white;border:1px solid var(--edge);font-size:13px;border-radius:22px}
+.swatch:before,.samples button:before{content:'';width:16px;height:16px;border-radius:50%;background:var(--accent);border:1px solid #0002}
+header>button:last-child{font-size:14px}
+@media(max-width:390px){header small{display:none}header strong{font-size:21px}h1{font-size:36px}}
+#palette{max-height:92dvh;padding:18px;color:var(--ink)}
+#palette h2{margin:0;font-size:22px}
+.samples{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+.samples button{display:flex;align-items:center;gap:7px;background:white;border:1px solid var(--edge);border-radius:9px;padding:10px 6px;font-size:14px}
+.samples button:before{width:24px;height:24px;background:linear-gradient(120deg,var(--x) 50%,var(--y) 50%);flex-shrink:0}
+.samples [aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--label)}
+.picker{display:flex;align-items:center;gap:8px;font-weight:bold;padding:9px 0;border-bottom:1px solid var(--edge)}
+.picker input{margin-left:auto;width:48px;height:40px}
+.picker output{font:13px monospace}
+#palette .cta{margin:8px 0 0}
+.scene [fill="#173765"]{fill:color-mix(in srgb,var(--accent) 15%,#102b2c)}
+.scene [fill="#548fc4"]{fill:color-mix(in srgb,var(--accent) 60%,#245448)}
+.scene [fill="#8ec8de"]{fill:color-mix(in srgb,var(--accent) 65%,white)}
+.scene [fill="#b6e3ff"]{fill:color-mix(in srgb,var(--bg) 70%,white)}
+.scene [fill="#30568b"]{fill:color-mix(in srgb,var(--accent) 36%,#254e4c)}
+.scene [fill="#69c9dc"]{fill:color-mix(in srgb,var(--accent) 45%,#61bccc)}
 </style>
 <main><section class=screen></section></main><dialog></dialog><div id=note role=status></div>
-<script>
+<dialog id="palette" aria-label="界面配色"></dialog><script>
 function scene(k=0){
 let h=k?179:267,sky=['#b6e3ff','#fcdacb','#c5e8df','#a4dcff'][k]
 return `<svg class="scene" viewBox="0 0 360 ${h}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g transform="translate(0 ${k?-26:0})"><path fill="${sky}" d="M0 0H360V270H0Z"/><circle cx="${k==2?110:245}" cy="83" r="46" fill="#ffce60"/><path d="M0 70Q26 69 34 59T72 53Q78 36 109 65L166 70M190 101L240 96Q268 71 286 90Q312 74 334 95L360 97V101" fill="#fffcf6"/><path d="M0 126L46 85L67 99L131 67L210 130L242 119L305 144L360 94V175H0" fill="#8ec8de"/><path d="M0 82Q25 86 80 126L127 106L202 151L295 117L360 91V170H0" fill="#548fc4"/><path d="M0 160H360V270H0" fill="#69c9dc"/><path d="M0 116L62 151L163 162L0 179M360 128L239 162H360" fill="#173765"/><path d="M158 169h99l-76 4 77 4-36 4 68 4H134l78-7-97-2" fill="#fff3be"/>
@@ -36,7 +67,37 @@ const time=i=>data[i][8][s.c],fare=i=>data[i][7][s.c],spots=i=>data[i][4].split(
 function fees(i=s.i,v=s){return [data[i][7][v.c],Math.ceil(180*Math.ceil(v.a/2)/v.a)*(v.n-1),40*v.n,14*v.n,v.route?v.route.flat().reduce((r,x)=>r+x[1],0):50]}
 const sum=x=>x.reduce((a,b)=>a+b,0),cost=()=>sum(fees()),title=()=>cities[s.c]+' → '+data[s.i][0]
 const nav=()=>`<nav>${B('◎ 探索','go(0)',page?'':'hot')}<small>✳ ESCAPE CLUB</small>${B('▤ 我的票夹','tab=0;go(5)',page==5?'hot':'')}</nav>`
-const mast=(a,b)=>`<header>${page?B('← 返回','go('+a+')',''):'<strong>ESCAPE.</strong>'}<small>${b}</small>${page?B('首页','go(0)',''):B(cities[s.c]+' 出发⌄','city()','')}</header>`
+const themes=[['Report 淡绿','#a4e5b4','#e1f7e9'],['海岸蓝','#2558dc','#e2edff'],['丁香紫','#c6b7ff','#eee9ff'],['蜜桃粉','#ffb9aa','#ffebe5']]
+const pane=document.getElementById('palette')
+let chosen=get('escapeTheme1'),draft
+if(!Array.isArray(chosen)||chosen.length!==2||!chosen.every(x=>/^#[a-f0-9]{6}$/i.test(x)))chosen=themes[0].slice(1)
+function paint([accent,bg]){
+ const light=accent.match(/../g).reduce((sum,x,i)=>{
+ const v=parseInt(x,16)/255
+ return sum+[.2126,.7152,.0722][i]*(v<=.04045?v/12.92:((v+.055)/1.055)**2.4)},0)
+ for(const [k,v] of Object.entries({accent,bg,on:light>.179?'#000000':'#ffffff'}))document.documentElement.style.setProperty('--'+k,v)
+}
+function previewColors(pair){
+ draft=pair.slice()
+ paint(draft)
+ pane.querySelectorAll('input').forEach((el,i)=>{el.value=draft[i];el.nextElementSibling.textContent=draft[i].toUpperCase()})
+ pane.querySelectorAll('.samples button').forEach((el,i)=>el.setAttribute('aria-pressed',themes[i].slice(1).join()==draft.join()))
+}
+function chooseTheme(){
+ pane.innerHTML=R('<h2>界面配色</h2>',L('取消','pane.close()'))+
+ '<div class="samples">'+themes.map(([name,a,b],i)=>'<button style="--x:'+a+';--y:'+b+'" onclick="previewColors(themes['+i+'].slice(1))">'+name+'</button>').join('')+'</div>'+
+ ['按钮与选中项','背景基色'].map((x,i)=>'<label class="picker">'+x+'<input type="color" oninput="draft['+i+']=this.value;previewColors(draft)"><output></output></label>').join('')+
+ R(L('恢复默认','previewColors(themes[0].slice(1))'),'<small>仅此浏览器</small>')+cta('保存配色','commitColors()')
+ previewColors(chosen);pane.showModal()
+}
+pane.onclose=()=>paint(chosen)
+function commitColors(){
+ chosen=draft.slice();pane.close()
+ try{localStorage.setItem('escapeTheme1',JSON.stringify(chosen));tip('配色已保存')}catch{tip('浏览器限制存储，仅本次有效')}
+}
+paint(chosen)
+
+const mast=(a,b)=>`<header>${page?B('← 返回','go('+a+')',''):'<strong>ESCAPE.</strong>'}<small>${b}</small><button class="swatch" onclick="chooseTheme()">配色</button>${page?B('首页','go(0)',''):B(cities[s.c]+' 出发⌄','city()','')}</header>`
 function city(){pop('选择出发城市',cities.map((x,i)=>B(x,`s.c=${i};d.close();go(0)`)).join(' '))}
 function home(){return mast(0,'逃离计划')+`<div class=en>VOL. 01　/　WEEKEND GETAWAY</div><h1>这个周末，<br>逃去<i>哪儿？</i></h1><p>把目的地交给惊喜，把周末留给自己。</p><div class=hero>${scene()}<div class=stamp>ESCAPE<br>周末特快<br>★ 01 ★</div></div>${cta('开启逃离计划','start()')}<h3>本周旅行灵感　<i>〰</i></h3><div class=tiles>${['江南漫游','躲进山里','去看海'].map((x,i)=>B(scene(i+1)+x+' ↗','start('+[0,4,3][i]+')','')).join('')}</div>${nav()}`}
 function start(i){delete s.route;delete s.id;seen=[];if(i!==undefined){s.t=[i];s.b=[400,400,400,700,550][i];s.h=360;s.n=2}go(1)}
