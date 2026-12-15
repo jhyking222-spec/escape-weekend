@@ -72,7 +72,7 @@ const pane=document.getElementById('palette')
 let chosen=get('escapeTheme1'),draft
 if(!Array.isArray(chosen)||chosen.length!==2||!chosen.every(x=>/^#[a-f0-9]{6}$/i.test(x)))chosen=themes[0].slice(1)
 function paint([accent,bg]){
- const light=accent.match(/../g).reduce((sum,x,i)=>{
+ const light=accent.slice(1).match(/../g).reduce((sum,x,i)=>{
  const v=parseInt(x,16)/255
  return sum+[.2126,.7152,.0722][i]*(v<=.04045?v/12.92:((v+.055)/1.055)**2.4)},0)
  for(const [k,v] of Object.entries({accent,bg,on:light>.179?'#000000':'#ffffff'}))document.documentElement.style.setProperty('--'+k,v)
@@ -84,7 +84,7 @@ function previewColors(pair){
  pane.querySelectorAll('.samples button').forEach((el,i)=>el.setAttribute('aria-pressed',themes[i].slice(1).join()==draft.join()))
 }
 function chooseTheme(){
- pane.innerHTML=R('<h2>界面配色</h2>',L('取消','pane.close()'))+
+ pane.innerHTML=R('<h2>界面配色</h2>',L('取消','paint(chosen);pane.close()'))+
  '<div class="samples">'+themes.map(([name,a,b],i)=>'<button style="--x:'+a+';--y:'+b+'" onclick="previewColors(themes['+i+'].slice(1))">'+name+'</button>').join('')+'</div>'+
  ['按钮与选中项','背景基色'].map((x,i)=>'<label class="picker">'+x+'<input type="color" oninput="draft['+i+']=this.value;previewColors(draft)"><output></output></label>').join('')+
  R(L('恢复默认','previewColors(themes[0].slice(1))'),'<small>仅此浏览器</small>')+cta('保存配色','commitColors()')
