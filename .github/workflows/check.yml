@@ -1,0 +1,30 @@
+name: Prototype check
+on: push
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get install -y fonts-noto-cjk
+          npm install playwright-core
+          mkdir preview
+          node <<'JS'
+          const {chromium}=require('playwright-core')
+          ;(async()=>{
+          let b=await chromium.launch({channel:'chrome'}),p=await b.newPage({viewport:{width:393,height:852}})
+          p.on('pageerror',console.error)
+          await p.goto('file://'+process.cwd()+'/index.html')
+          const click=x=>p.getByText(x,{exact:false}).first().click({timeout:5000})
+          const shot=async n=>{await p.waitForTimeout(600);await p.screenshot({path:'preview/'+n+'.png',fullPage:true})}
+          await shot(1);await click('开启逃离');await shot(2);await click('抽取我的');await shot(3);await click('点击揭晓');await shot('result');await click('就去这里');await shot(4);await click('生成我的');await shot(5);await click('费用明细');await click('关闭');await p.locator('.line button').last().click({timeout:3000});await click('省 ¥50');await click('保存这次');await p.waitForTimeout(2400);await shot(6);await p.reload();await click('我的票夹');await click('查看与编辑');console.log(await p.locator('main').innerText());await b.close()
+          })().catch(e=>{console.error(e);process.exit(1)})
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: preview
+          path: preview

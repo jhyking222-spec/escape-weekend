@@ -1,0 +1,82 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1, viewport-fit=cover"><title>逃离计划 ESCAPE · 周末旅行盲盒</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#d9dfd2;color:#163e35;font:15px Arial,"PingFang SC","Microsoft Yahei",sans-serif}main{max-width:450px;background:#faf6eb;margin:auto;min-height:100dvh;padding:0 21px 20px;box-shadow:0 0 60px #18392d22;overflow:clip}button,input,select{font:inherit;color:inherit;cursor:pointer;border:none;background:none;padding:0;accent-color:#174738}button{font-weight:bold;min-height:38px}button:hover{filter:brightness(.91)}button:active{transform:scale(.98)}header,.row,nav,.cta{display:flex;justify-content:space-between;align-items:center;gap:8px}header{height:66px;border-bottom:1.5px solid}strong{font:bold italic 25px Arial;letter-spacing:-1.4px}small,.en{font:bold 11px monospace;letter-spacing:1px}.en{color:#ae421f;margin-top:23px}h1,h2,h3,p{margin:0}h1{font-size:clamp(36px,11vw,49px);letter-spacing:-2px;line-height:1.1;margin:9px 0 13px;font-weight:900}h2{font-size:30px;letter-spacing:-1px;margin:8px 0 14px}h3{font-size:17px;margin:17px 0 10px}p{color:#51665a;line-height:1.65;font-size:14px}i{color:#dc5126;font-style:normal}.scene{width:100%;display:block;border-radius:12px}.hero{margin:17px 0 0;position:relative}.stamp{position:absolute;right:12px;top:14px;transform:rotate(13deg);border:4px double;border-radius:50%;width:74px;height:74px;display:grid;place-content:center;text-align:center;color:#b43818;font:bold 11px/1.5 monospace;background:#fff2cfdd}.cta{background:#173f35;color:white;width:100%;padding:16px 20px;font-size:17px;border-radius:12px;margin:16px 0 8px;min-height:56px}.reveal{touch-action:pan-y}.cta b{font-size:21px;color:#ffae68}.tiles{display:flex;gap:9px}.tiles button{flex:1;text-align:left;font-size:13px}.tiles svg{margin-bottom:7px;border-radius:7px}nav{border-top:1px solid #b5b9aa;margin-top:21px;padding:9px 12px 0}nav button{font-size:14px}nav .hot,.link{color:#ad401d}.link{font-size:14px}select,input[type=date],.pill{border:1px solid #c9caba;padding:9px 10px;border-radius:9px;background:#fffdf6;font-size:14px;min-width:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.on{background:#173f35;color:white;border-color:#173f35}.range{width:100%;margin:8px 0}.box,.ticket{padding:17px;background:#fffdf7;border-radius:13px;margin:15px 0;border:1px solid #dad7c8}.ticket{padding:0;overflow:hidden;box-shadow:0 9px 14px #45371c0c;animation:pop .48s ease-out}.ticket .scene{border-radius:0}.pad{padding:17px}.tear{border-bottom:2px dashed #c9c2ad;position:relative}.tear:before,.tear:after{content:'';position:absolute;width:20px;height:20px;bottom:-11px;border-radius:50%;background:#faf6eb;left:-10px}.tear:after{left:auto;right:-10px}.bar{width:108px;height:27px;background:repeating-linear-gradient(90deg,#19392e 0 2px, transparent 2px 5px,#19392e 5px 6px,transparent 6px 8px,#19392e 8px 12px,transparent 12px 14px)}.center{text-align:center}.big{font-size:28px;font-weight:900}.track{height:8px;border-radius:6px;background:#e7e5da;overflow:hidden;margin:12px 0}.line{border-bottom:1px solid #dad7c8;padding:12px 0}.line p{font-size:13px}.line b{font-size:15px}.line button{min-width:30px}.wide{width:100%}dialog{width:min(90vw,390px);border:none;border-radius:18px;background:#faf6eb;color:inherit;padding:22px}dialog::backdrop{background:#122e2690}#note{position:fixed;bottom:35px;left:50%;transform:translateX(-50%);background:#122f28;color:white;padding:12px 19px;border-radius:25px;white-space:nowrap;z-index:5}#note:empty{display:none}@keyframes pop{from{opacity:.2;transform:translateY(15px) rotate(-3deg)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}@media(min-width:600px){main{margin:24px auto;min-height:calc(100dvh - 48px);border-radius:22px}}
+</style>
+<main><section class=screen></section></main><dialog></dialog><div id=note role=status></div>
+<script>
+function scene(k=0){
+let h=k?179:267,sky=['#ffcf91','#ffdbc0','#c7dbc0','#a5d7df'][k]
+return `<svg class="scene" viewBox="0 0 360 ${h}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g transform="translate(0 ${k?-26:0})"><path fill="${sky}" d="M0 0H360V270H0Z"/><circle cx="${k==2?110:245}" cy="83" r="46" fill="#f76832"/><path d="M0 70Q26 69 34 59T72 53Q78 36 109 65L166 70M190 101L240 96Q268 71 286 90Q312 74 334 95L360 97V101" fill="#fff1cc"/><path d="M0 126L46 85L67 99L131 67L210 130L242 119L305 144L360 94V175H0" fill="#95ac87"/><path d="M0 82Q25 86 80 126L127 106L202 151L295 117L360 91V170H0" fill="#407566"/><path d="M0 160H360V270H0" fill="#70b5af"/><path d="M0 116L62 151L163 162L0 179M360 128L239 162H360" fill="#184838"/><path d="M158 169h99l-76 4 77 4-36 4 68 4H134l78-7-97-2" fill="#ffdf96"/>
+<path d="M146 48q8 -4 13 4q2 -8 10 -10m7 19q5 -5 10 1q1 -6 7 -7M23 94q6 -4 12 2q0 -6 9 -8" stroke="#183e33" stroke-width="2" fill="none"/>
+${k==1?Array.from({length:6},(_,i)=>`<g transform="translate(${i*66-12} ${107+i%3*9})"><path fill="#fff4d8" d="M0 4H62V${55-i%3*9}H0"/><path d="M-8 10L15 -6H46L69 10M7 16h10v17H7zm25 0h18v17H32z" fill="#193e38"/></g>`).join(''):''}
+${k==3?'<path d="M144 171l30 -50v50M179 139v32h20" fill="#fff9de"/><path d="M139 174h65l-11 6h-44" fill="#143934"/>':''}
+${k==2||!k?[0,23,330,345,312].map((x,i)=>`<path transform="translate(${x} ${i%2*26})" d="M-20 178L0 74L20 178" fill="#153f35"/>`).join(''):''}
+${k?'':`<path d="M0 209L360 182V270H0" fill="#214f3d"/><path d="M0 222L360 190M0 231L360 199" stroke="#efbc67" stroke-width="3"/><g transform="rotate(-5 180 200)"><path d="M-20 163H244Q262 163 268 187L270 207H-20" fill="#fff3ce"/><path fill="#ee5529" d="M-20 194H268V207H-20M-20 163H245L258 169H-20"/><path d="M-20 207H264V212H-20" fill="#162e2b"/>${Array.from({length:9},(_,i)=>`<rect x="${i*26}" y="174" width="19" height="15" rx="3" fill="#164039"/>`).join('')}<path d="M240 174H259L265 189H240" fill="#153f35"/></g><path fill="#102f26" d="M0 209l48 24 80 19 123-17 109-31v66H0"/>${Array.from({length:41},(_,i)=>`<circle cx="${i*47%363}" cy="${258-i*13%20}" r="${i%4+1}" fill="${i%2?'#ff9f38':'#ffe7a8'}"/>`).join('')}`}
+</g></svg>`}
+
+const $=s=>document.querySelector(s),m=$('main'),d=$('dialog')
+const cities=['上海','杭州','南京'],tags=['慢慢闲逛','吃点好的','随手出片','去吹吹风','躲进山里','放个空']
+const data=[
+['绍兴','SHAOXING',1,'012','鲁迅故里 沈园 仓桥直街 八字桥 书圣故里 东湖','黄酒奶茶','在水巷里听摇橹声，沿青石板路找一家老茶馆。',[120,40,140],[90,50,140]],
+['苏州','SUZHOU',1,'02','苏州博物馆 狮子林 平江路 山塘街 金鸡湖 留园','苏式汤面','沿河看白墙黛瓦，钻进园林找一扇漏窗。',[60,95,90],[45,100,90]],
+['嘉兴','JIAXING',1,'01','南湖 月河游船 月河街区 子城遗址 芦席汇 梅湾街体验馆','鲜肉粽','沿运河漫步，趁热剥一只粽子。',[38,40,120],[45,40,150]],
+['无锡','WUXI',2,'35','惠山古镇 寄畅园 南长街 蠡湖 蠡园 鼋头渚','小笼包','在湖边坐一会儿，等风把水面吹出褶皱。',[70,110,60],[60,120,60]],
+['安吉','ANJI',2,'452','竹林绿道 竹博园 余村 白茶街 溪龙茶山 竹筏体验','笋干面','沿着缓坡走进竹林，在茶山给自己留一个下午。',[150,60,135],[150,70,130]],
+['舟山','ZHOUSHAN',3,'315','渔港 南沙 东沙步道 沈家门 大青山公路 海上观光','海鲜面','去看第一艘归港的船，再吃一碗鲜甜的海鲜面。',[240,190,300],[240,200,320]]]
+const get=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch{return []}}
+let plans=get('escape3'),likes=get('stars3'),tab=0,day=0,seen=[],page=0,last=0,timer
+let dt=new Date();dt.setDate(dt.getDate()+(6-dt.getDay()+7)%7)
+const iso=x=>new Date(+x-x.getTimezoneOffset()*60000).toISOString().slice(0,10)
+let s={c:0,b:400,n:2,a:2,h:180,t:[0,1],date:iso(dt),i:0}
+function tip(x){$('#note').textContent=x;clearTimeout(timer);timer=setTimeout(()=>$('#note').textContent='',2300)}
+function store(){try{localStorage.escape3=JSON.stringify(plans);localStorage.stars3=JSON.stringify(likes)}catch{tip('浏览器限制存储，本次仅临时保存')}}
+const B=(x,a,c='pill')=>`<button class="${c}" onclick="${a}">${x}</button>`,cta=(x,a)=>B(x+'<b>↗</b>',a,'cta'),L=(x,a)=>B(x,a,'link'),R=(x,y)=>`<div class=row>${x}${y}</div>`
+function pop(x,y){d.innerHTML=R('<h3>'+x+'</h3>',B('关闭','d.close()',''))+y;d.showModal()}
+const time=i=>data[i][8][s.c],fare=i=>data[i][7][s.c],spots=i=>data[i][4].split(' ')
+function fees(i=s.i,v=s){return [data[i][7][v.c],Math.ceil(180*Math.ceil(v.a/2)/v.a)*(v.n-1),40*v.n,14*v.n,v.route?v.route.flat().reduce((r,x)=>r+x[1],0):50]}
+const sum=x=>x.reduce((a,b)=>a+b,0),cost=()=>sum(fees()),title=()=>cities[s.c]+' → '+data[s.i][0]
+const nav=()=>`<nav>${B('◎ 探索','go(0)',page?'':'hot')}<small>✳ ESCAPE CLUB</small>${B('▤ 我的票夹','tab=0;go(5)',page==5?'hot':'')}</nav>`
+const top=(a,b)=>`<header>${page?B('← 返回','go('+a+')',''):'<strong>ESCAPE.</strong>'}<small>${b}</small>${page?B('首页','go(0)',''):B(cities[s.c]+' 出发⌄','city()','')}</header>`
+function city(){pop('选择出发城市',cities.map((x,i)=>B(x,`s.c=${i};d.close();go(0)`)).join(' '))}
+function home(){return top(0,'逃离计划')+`<div class=en>VOL. 01　/　WEEKEND GETAWAY</div><h1>这个周末，<br>逃去<i>哪儿？</i></h1><p>把目的地交给惊喜，把周末留给自己。</p><div class=hero>${scene()}<div class=stamp>ESCAPE<br>周末特快<br>★ 01 ★</div></div>${cta('开启逃离计划','start()')}<h3>本周旅行灵感　<i>〰</i></h3><div class=tiles>${['江南漫游','躲进山里','去看海'].map((x,i)=>B(scene(i+1)+x+' ↗','start('+[0,4,3][i]+')','')).join('')}</div>${nav()}`}
+function start(i){delete s.route;delete s.id;seen=[];if(i!==undefined){s.t=[i];s.b=[400,400,400,700,550][i];s.h=360;s.n=2}go(1)}
+function grid(k,arr,values){return '<div class=grid>'+arr.map((x,i)=>B(x,k=='t'?'mood('+i+')':`s.${k}=${values?.[i]??i};go(1,true)`,'pill '+((k=='t'?s.t.includes(i):s[k]==(values?.[i]??i))?'on':''))).join('')+'</div>'}
+function mood(i){if(s.t.includes(i))s.t=s.t.filter(x=>x!=i);else if(s.t.length<3)s.t.push(i);else return tip('最多选三项心情');go(1,true)}
+function prefs(){return top(0,'01 / 03　旅行偏好')+`<h2 style="margin-top:22px">想怎么逃？</h2>${R('<b>出发地与日期</b>',`<input type=date aria-label="出发日" min="${iso(new Date)}" value="${s.date}" onchange="s.date=this.value">`)}<br>${grid('c',cities)}${R('<h3>人均预算</h3>','<b class=big id=budget>¥'+s.b+'</b>')}<input aria-label="人均预算" type=range class=range min=100 max=1500 step=50 value=${s.b} oninput="s.b=+this.value;$('#budget').textContent='¥'+s.b;$('#group').textContent='同行合计 ¥'+s.a*s.b">${R('<small>¥100 — 1500</small>','<small id=group>同行合计 ¥'+s.b*s.a+'</small>')}<h3>留几天？</h3>${grid('n',['当天往返','两天一夜','三天两夜'],[1,2,3])}<h3>同行人数（含自己）</h3>${grid('a',[1,2,3,4,5,6].map(n=>n+' 人'),[1,2,3,4,5,6])}<h3>单程最多</h3>${grid('h',['1 小时','3 小时','6 小时'],[60,180,360])}<h3>这次想要什么？ <small>可选 0–3 项</small></h3>${grid('t',tags)}${cta('抽取我的车票','draw()')}`}
+function draw(){
+if(!s.date||s.date<iso(new Date))return tip('请选择今天或以后的日期')
+let ok=data.map((_,i)=>i).filter(i=>time(i)<=s.h&&time(i)*2+360<=s.n*840),min=Math.min(...ok.map(i=>sum(fees(i))))
+if(!ok.length||min>s.b)return pop('暂时没有匹配的车票','<p>'+(ok.length?'当前路线至少需要 ¥'+min+' / 人，试试提高预算或缩短行程。':'请放宽单程时间。')+'</p>'+cta('调整条件','d.close()'))
+let all=ok.filter(i=>sum(fees(i))<=s.b),pool=all.filter(i=>!seen.includes(i))
+if(!pool.length){if(all.length===1&&seen.includes(s.i))return pop('只有这一班车','<p>放宽预算或单程时间，可以解锁更多路线。</p>'+cta('修改偏好','go(1)'));seen=[s.i];pool=all.filter(i=>i!==s.i);if(!pool.length)pool=all}
+let score=i=>s.t.filter(t=>data[i][3].includes(t)).length
+let best=pool.filter(i=>score(i)==Math.max(...pool.map(score)))
+s.i=best[Math.floor(Math.random()*best.length)];seen.push(s.i);s.open=false;go(2)}
+const stub=()=>`<div class="pad row"><small>${s.date} · ${s.n} 天 · ${s.a} 人</small><div class=bar></div></div>`
+function blind(){let [name,en,k]=data[s.i];return top(1,'02 / 03　旅行盲盒')+`<div class=en>BOARDING PASS　/　NO. 0${s.i+13}</div><h2>${s.open?'下一站，'+name+'！':'你的车票到了。'}</h2><div class=ticket>${scene(s.open?k:0)}<div class="pad tear">${R('<small>FROM</small>','<small>'+(s.open?en:'MYSTERY')+'</small>')}<h2>${cities[s.c]}　⇢　${s.open?name:'???'}</h2><p>${s.open?time(s.i)+' 分钟 · 预计 ¥'+cost()+' / 人':'人均预算 ¥'+s.b+' · 目的地待揭晓'}</p></div>${stub()}</div>${s.open?'<p>'+data[s.i][6]+'</p>'+cta('就去这里','last=2;go(3)')+B('↻ 换一个目的地','draw()','wide link'):B('向右滑动或点击揭晓 <b>→</b>','s.open=true;go(2)','cta reveal')}${nav()}`}
+function bill(){return fees().map((x,i)=>R('<p>'+['往返交通','住宿分摊','餐饮','市内交通','门票体验'][i]+'</p>','<b>¥'+x+'</b>')).join('')+R('<h3>人均合计</h3>','<b>¥'+cost()+'</b>')+'<p>课堂模拟数据，不含实时票价或预订服务。</p>'}
+function detail(){let [name,en,k,t,_,food,why]=data[s.i];return top(last,'目的地指南')+`<br>${scene(k)}<div class=en>${en} · 单程 ${time(s.i)} 分钟</div>${R('<h2>'+name+'</h2>',L(likes.some(x=>x.i==s.i)?'♥ 已收藏':'♡ 收藏','fav()'))}<p>${why}</p><h3>去哪里逛？</h3><p>${spots(s.i).slice(0,3).join('　/　')}<br>尝一尝 · ${food}</p><div class=box>${bill()}</div>${cta('生成我的行程','plan()')}`}
+function fav(){likes=likes.some(x=>x.i==s.i)?likes.filter(x=>x.i!=s.i):[structuredClone(s),...likes];store();go(3,true)}
+
+function plan(){
+let p=spots(s.i)
+s.route=Array.from({length:s.n},(_,j)=>j==0?[[p[0],0],[p[1],50]]:j==1?[[p[2],0],[p[4],0]]:[['早市散步',0],['街角摄影',0]])
+day=0;go(4)}
+function swap(j){
+let p=spots(s.i),old=s.route[day][j]
+pop('替换 · '+old[0],'<p>当前门票 ¥'+old[1]+'，选择新地点立即替换。</p>'+[[p[3],0],[p[1],50],[p[5],60],[p[0],0],['街区漫步',0],['公园散步',0]].filter(([x])=>!s.route.flat().some(r=>r[0]==x)).map(([x,y])=>B(x+'　¥'+y+'　'+(y<old[1]?'省 ¥'+(old[1]-y):y==old[1]?'同价':'加 ¥'+(y-old[1])),`change(${j},'${x}',${y})`,'wide line')).join(''))}
+function change(j,x,y){s.route[day][j]=[x,y];go(4,true);tip('已替换 · 人均 ¥'+cost())}
+function reorder(){s.route[day].reverse();go(4,true)}
+function itinerary(){
+let total=cost(),a=day?540:420+time(s.i),clock=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')
+let row=(t,x,y,z='')=>`<div class="line row"><small>${t}</small><div style="flex:1"><b>${x}</b><p>${y}</p></div>${z}</div>`
+let stop=j=>`<div draggable=true ondragstart="drag=${j}" ondragover="event.preventDefault()" ondrop="event.preventDefault();if(drag!=${j})reorder()">${row(clock(j?Math.max(a+180,810):a),s.route[day][j][0],'游览 90 分钟 · ¥'+s.route[day][j][1],L('↻ 替换','swap('+j+')'))}</div>`
+return top(s.id?5:3,'03 / 03　行程规划')+`<div class=en>${s.date}　/　${s.a} 人同行</div><h2>${title()}</h2><div class=box>${R('<b class=big>¥'+total+' / 人</b>',L('费用明细','pop(\'人均预算\',bill())'))}<div class=track><div style="height:100%;width:${Math.min(100,total/s.b*100)}%;background:${total>s.b?'#bd321c':total>=.8*s.b?'#ed7535':'#467759'}"></div></div><p>${total>s.b?'超出预算 ¥'+(total-s.b)+'，试试免费街区':'剩余预算 ¥'+(s.b-total)}　·　同行共 ¥${total*s.a}</p></div>${s.route.map((_,i)=>B('DAY 0'+(i+1),'day='+i+';go(4,true)','pill '+(i===day?'on':''))).join(' ')}${day?'':row('07:00',cities[s.c]+' 出发','单程 '+time(s.i)+' 分钟')}${stop(0)}${row(clock(Math.max(a+105,720)),data[s.i][5],'当地风味 · 餐费已计入')}${stop(1)}${row(clock(Math.max(a+300,930)),day==s.n-1?'返程至'+cities[s.c]:'入住休息',day==s.n-1?'预计 '+clock(Math.max(a+300,930)+time(s.i))+' 抵达':'自由安排晚间活动')}${L('⇅ 交换两个景点的顺序','reorder()')}${cta(s.id?'保存修改':'保存这次逃离','save()')}${nav()}`}
+function save(){s.id=s.id||Date.now();plans=[structuredClone(s),...plans.filter(x=>x.id!=s.id)];store();tab=0;go(5);tip('已存进票夹，周末见！')}
+function openItem(i){s=structuredClone((tab?likes:plans)[i]);last=5;day=0;go(tab?3:4)}
+function removeItem(i){pop('从票夹中移除？',B('确认移除',`(tab?likes:plans).splice(${i},1);store();go(5)`,'wide link'))}
+function book(){let list=tab?likes:plans;return top(0,'MY TICKETS')+`<div class=en>TRAVEL JOURNAL　/　${plans.length} TICKETS</div><h2>我的票夹。</h2>${B('旅行计划','tab=0;go(5)','pill '+(!tab?'on':''))} ${B('收藏地点','tab=1;go(5)','pill '+(tab?'on':''))}${list.length?list.map((v,i)=>`<div class=ticket>${scene(data[v.i][2])}<div class="pad tear">${R('<small>'+data[v.i][1]+'</small>',L('移除','removeItem('+i+')'))}<h2>${cities[v.c]} → ${data[v.i][0]}</h2><p>${v.date} · ${v.n} 天 · ${v.a} 人 · ¥${sum(fees(v.i,v))}/人</p></div><div class="pad row"><div class=bar></div>${L(tab?'查看地点 →':'查看与编辑 →','openItem('+i+')')}</div></div>`).join(''):'<div class=box>'+scene(3)+'<h3>等一个周末，等一张票。</h3><p>保存的计划与收藏会留在本浏览器。</p></div>'}${cta('再来一次逃离','start()')}${nav()}`}
+let drag=-1
+function go(n,stay=false){d.close();page=n;$('.screen').innerHTML=[home,prefs,blind,detail,itinerary,book][n]();if(!stay)scrollTo(0,0);let b=$('.reveal');if(b)b.onpointerdown=e=>{let x=e.clientX;b.setPointerCapture(e.pointerId);b.onpointermove=t=>{if(t.clientX-x>64){s.open=true;go(2)}}}}
+go(0)
+</script></html>
