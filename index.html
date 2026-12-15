@@ -32,7 +32,7 @@ header>button:last-child{font-size:14px}
 .scene [fill="#b6e3ff"]{fill:color-mix(in srgb,var(--bg) 70%,white)}
 .scene [fill="#30568b"]{fill:color-mix(in srgb,var(--accent) 36%,#254e4c)}
 .scene [fill="#69c9dc"]{fill:color-mix(in srgb,var(--accent) 45%,#61bccc)}
-#originInput{display:block;width:100%;padding:13px 10px;background:white;border:1px solid var(--edge);border-radius:8px;font-size:16px}#choices{max-height:53dvh;overflow:auto;overflow-wrap:anywhere}.places{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.places button{overflow-wrap:anywhere}header button:last-child{max-width:104px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}h2,.line,.wide{overflow-wrap:anywhere}dialog:has(#originInput){margin-top:10dvh}#choices .cta{display:block;overflow-wrap:anywhere}@media(max-width:360px){header button:last-child{max-width:76px}}.ideas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px 9px;margin:12px 0}.ideas button,.personal{text-align:left;font-size:14px;overflow-wrap:anywhere}.ideas svg{margin-bottom:7px;border-radius:7px}.ideas p,.personal p{font-size:12px;font-weight:400}.personal{flex:1}.ideaField{display:block;margin:18px 0 8px;font-weight:600}.ideaField output{float:right}#ideaName{border:1px solid var(--edge);padding:11px;width:100%;border-radius:8px;background:white;font-size:16px}.ideaTags label{padding:10px 0;position:relative;text-align:center;font-size:13px;border-radius:8px;background:white;border:1px solid var(--edge);cursor:pointer}.ideaTags input{opacity:0;position:absolute;inset:0;margin:0;width:100%;height:100%}.ideaTags label:has(:checked){background:var(--accent);color:var(--on)}.ideaTags label:focus-within{outline:2px solid var(--label)}dialog:has(#ideaForm){width:min(94vw,410px);padding:17px;max-height:92dvh}#ideaError{color:#a12d28}</style>
+#originInput{display:block;width:100%;padding:13px 10px;background:white;border:1px solid var(--edge);border-radius:8px;font-size:16px}#choices{max-height:53dvh;overflow:auto;overflow-wrap:anywhere}.places{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.places button{overflow-wrap:anywhere}header button:last-child{max-width:104px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}h2,.line,.wide{overflow-wrap:anywhere}dialog:has(#originInput){margin-top:10dvh}#choices .cta{display:block;overflow-wrap:anywhere}@media(max-width:360px){header button:last-child{max-width:76px}}.ideas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px 9px;margin:12px 0}.ideas button,.personal{text-align:left;font-size:14px;overflow-wrap:anywhere}.ideas svg{margin-bottom:7px;border-radius:7px}.ideas p,.personal p{font-size:12px;font-weight:400}.personal{flex:1}.ideaField{display:block;margin:18px 0 8px;font-weight:600}.ideaField output{float:right}#ideaName{border:1px solid var(--edge);padding:11px;width:100%;border-radius:8px;background:white;font-size:16px}.ideaTags label{padding:10px 0;position:relative;text-align:center;font-size:13px;border-radius:8px;background:white;border:1px solid var(--edge);cursor:pointer}.ideaTags input{opacity:0;position:absolute;inset:0;margin:0;width:100%;height:100%}.ideaTags label:has(:checked){background:var(--accent);color:var(--on)}.ideaTags label:focus-within{outline:2px solid var(--label)}dialog:has(#ideaForm){width:min(94vw,410px);padding:17px;max-height:92dvh}#ideaError{color:#a12d28}.grip{touch-action:none;user-select:none;cursor:grab;font-size:25px;min-height:44px;width:38px;color:var(--label)}.activity{user-select:none}.activity .row{gap:5px}.moving{pointer-events:none;position:fixed;z-index:10;padding:10px 16px;border-radius:8px;background:var(--accent);color:var(--on);font-weight:bold;box-shadow:0 4px 18px #102a2633}.insertTop{box-shadow:inset 0 3px var(--label)}.insertEnd{box-shadow:inset 0 -3px var(--label)}.dateTarget{outline:3px solid var(--label);background:var(--accent);color:var(--on)}.tripdates{position:sticky;top:0;z-index:2;padding:8px 0;background:var(--paper)}</style>
 <main><section class=screen></section></main><dialog></dialog><div id=note role=status></div>
 <dialog id="palette" aria-label="界面配色"></dialog><script>
 function scene(k=0){
@@ -208,12 +208,79 @@ function swap(j){
 let p=spots(s.i),old=s.route[day][j]
 pop('替换 · '+old[0],'<p>当前门票 ¥'+old[1]+'，选择新地点立即替换。</p>'+[[p[3],0],[p[1],50],[p[5],60],[p[0],0],['街区漫步',0],['公园散步',0]].filter(([x])=>!s.route.flat().some(r=>r[0]==x)).map(([x,y])=>B(x+'　¥'+y+'　'+(y<old[1]?'省 ¥'+(old[1]-y):y==old[1]?'同价':'加 ¥'+(y-old[1])),`change(${j},'${x}',${y})`,'wide line')).join(''))}
 function change(j,x,y){s.route[day][j]=[x,y];go(4,true);tip('已替换 · 人均 ¥'+cost())}
-function reorder(){s.route[day].reverse();go(4,true)}
+function moveStop(from,to,pos){
+ const items=s.route[day]
+ if(day===to&&pos>from)pos--
+ if(day===to&&pos===from)return
+ s.route[to].splice(pos,0,items.splice(from,1)[0])
+ day=to;go(4,true)
+}
+function pickStop(i){
+ const items=s.route[day]
+ let choices=[]
+ if(i)choices.push(B('上移一位','moveStop('+i+','+day+','+(i-1)+')','wide line'))
+ if(i<items.length-1)choices.push(B('下移一位','moveStop('+i+','+day+','+(i+2)+')','wide line'))
+ s.route.forEach((arr,k)=>{if(k!==day)choices.push(B('移到第 '+(k+1)+' 天','moveStop('+i+','+k+','+arr.length+')','wide line'))})
+ pop('移动 · '+items[i][0],choices.join(''))
+}
+function lift(e,index){
+ if(!e.isPrimary||e.button!==0)return
+ const handle=e.currentTarget,source=handle.closest('.activity')
+ handle.setPointerCapture(e.pointerId)
+ let target=null,ghost=null,x=e.clientX,y=e.clientY,raf
+ function locate(){
+ document.querySelectorAll('.insertTop,.insertEnd,.dateTarget').forEach(el=>el.classList.remove('insertTop','insertEnd','dateTarget'))
+ const el=document.elementFromPoint(x,y),tab=el?.closest('[data-tripday]'),row=el?.closest('.activity')
+ target=null
+ if(tab&&+tab.dataset.tripday!==day){
+ const k=+tab.dataset.tripday;target=[k,s.route[k].length];tab.classList.add('dateTarget')
+ }else if(row&&row!==source){
+ const j=+row.dataset.order,after=j>index
+ target=[day,j+Number(after)];row.classList.add(after?'insertEnd':'insertTop')
+ }
+ }
+ function tick(){
+ if(y<55||y>innerHeight-55){scrollBy(0,y<55?-8:8);locate()}
+ raf=requestAnimationFrame(tick)
+ }
+ handle.onpointermove=ev=>{
+ if(ev.pointerId!==e.pointerId)return
+ x=ev.clientX;y=ev.clientY
+ if(!ghost){
+ if(Math.hypot(x-e.clientX,y-e.clientY)<6)return
+ ghost=document.createElement('div');ghost.className='moving';ghost.textContent=s.route[day][index][0];document.body.append(ghost)
+ source.style.opacity='.38';tick()
+ }
+ ghost.style.left=Math.max(5,Math.min(innerWidth-ghost.offsetWidth-5,x+12))+'px';ghost.style.top=(y-46)+'px'
+ locate()
+ }
+ function finish(ev){
+ handle.onpointermove=handle.onpointerup=handle.onpointercancel=handle.onlostpointercapture=null
+ if(!ghost)return
+ cancelAnimationFrame(raf);ghost.remove();source.style.opacity=''
+ document.querySelectorAll('.insertTop,.insertEnd,.dateTarget').forEach(el=>el.classList.remove('insertTop','insertEnd','dateTarget'))
+ handle.onclick=ev=>ev.preventDefault()
+ setTimeout(()=>{handle.onclick=()=>pickStop(index)},400)
+ if(target&&ev.type==='pointerup')moveStop(index,...target)
+ }
+ handle.onpointerup=handle.onpointercancel=handle.onlostpointercapture=finish
+}
 function itinerary(){
-let total=cost(),a=day?540:420+time(s.i),clock=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')
+let total=cost(),a=day?540:420+time(s.i),clock=n=>(n>=1440?"次日 ":"")+String(Math.floor(n/60)%24).padStart(2,'0')+':'+String(n%60).padStart(2,'0')
 let row=(t,x,y,z='')=>`<div class="line row"><small>${t}</small><div style="flex:1"><b>${x}</b><p>${y}</p></div>${z}</div>`
-let stop=j=>`<div draggable=true ondragstart="drag=${j}" ondragover="event.preventDefault()" ondrop="event.preventDefault();if(drag!=${j})reorder()">${row(clock(j?Math.max(a+180,810):a),s.route[day][j][0],'游览 90 分钟 · ¥'+s.route[day][j][1],L('↻ 替换','swap('+j+')'))}</div>`
-return mast(s.id?5:3,'03 / 03　行程规划')+`<div class=en>${s.date}　/　${s.a} 人同行</div><h2>${title()}</h2><div class=box>${R('<b class=big>¥'+total+' / 人</b>',L('费用明细','pop(\'人均预算\',bill())'))}<div class=track><div style="height:100%;width:${Math.min(100,total/s.b*100)}%;background:${total>s.b?'#c12941':total>=.8*s.b?'#e89821':'#168577'}"></div></div><p>${total>s.b?'超出预算 ¥'+(total-s.b)+'，试试免费街区':'剩余预算 ¥'+(s.b-total)}　·　同行共 ¥${total*s.a}</p></div>${s.route.map((_,i)=>B('DAY '+String(i+1).padStart(2,'0'),'day='+i+';go(4,true)','pill '+(i===day?'on':''))).join(' ')}${day?'':row('07:00',origin(s)+' 出发','单程 '+time(s.i)+' 分钟')}${stop(0)}${row(clock(Math.max(a+105,720)),data[s.i][5],'当地风味 · 餐费已计入')}${stop(1)}${row(clock(Math.max(a+300,930)),day==s.n-1?'返程至'+origin(s):'入住休息',day==s.n-1?'预计 '+clock(Math.max(a+300,930)+time(s.i))+' 抵达':'自由安排晚间活动')}${L('⇅ 交换两个景点的顺序','reorder()')}${cta(s.id?'保存修改':'保存这次逃离','save()')}${nav()}`}
+if(!s.route.some(list=>list.some(x=>x[2]==='food')))s.route.forEach(list=>list.splice(1,0,[data[s.i][5],0,'food']))
+let cursor=a
+let lineup=s.route[day].map(([name,price,type],j)=>{
+ const food=type==='food'
+ if(food&&j===1)cursor=Math.max(cursor,720)
+ const start=cursor
+ cursor+=food?75:105
+ const grip='<button class="grip" title="移动行程" aria-label="移动第 '+(j+1)+' 项" onpointerdown="lift(event,'+j+')" onclick="pickStop('+j+')">⠿</button>'
+ return '<div class="activity" data-order="'+j+'">'+row(clock(start),name,food?'用餐 60 分钟 · 已计入餐费':'游览 90 分钟 · ¥'+price,(food?'':L('↻ 替换','swap('+j+')'))+grip)+'</div>'
+}).join('')||'<p class="line">当天暂无活动</p>'
+let departure=Math.max(cursor,930)
+let dates=s.route.map((list,i)=>'<button class="pill '+(i===day?'on':'')+'" data-tripday="'+i+'" onclick="day='+i+';go(4,true)">DAY '+String(i+1).padStart(2,'0')+'</button>').join(' ')
+return mast(s.id?5:3,'03 / 03　行程规划')+`<div class=en>${s.date}　/　${s.a} 人同行</div><h2>${title()}</h2><div class=box>${R('<b class=big>¥'+total+' / 人</b>',L('费用明细','pop(\'人均预算\',bill())'))}<div class=track><div style="height:100%;width:${Math.min(100,total/s.b*100)}%;background:${total>s.b?'#c12941':total>=.8*s.b?'#e89821':'#168577'}"></div></div><p>${total>s.b?'超出预算 ¥'+(total-s.b)+'，试试免费街区':'剩余预算 ¥'+(s.b-total)}　·　同行共 ¥${total*s.a}</p></div><div class="tripdates">${dates}</div>${day?'':row('07:00',origin(s)+' 出发','单程 '+time(s.i)+' 分钟')}${lineup}${row(clock(departure),day==s.n-1?'返程至'+origin(s):'入住休息',day==s.n-1?'预计 '+clock(departure+time(s.i))+' 抵达':'自由安排晚间活动')}${cta(s.id?'保存修改':'保存这次逃离','save()')}${nav()}`}
 function save(){s.id=s.id||Date.now();plans=[structuredClone(s),...plans.filter(x=>x.id!=s.id)];store();tab=0;go(5);tip('已存进票夹，周末见！')}
 function openItem(i){s=structuredClone((tab?likes:plans)[i]);last=5;day=0;go(tab?3:4)}
 function removeItem(i){pop('从票夹中移除？',B('确认移除',`(tab?likes:plans).splice(${i},1);store();go(5)`,'wide link'))}
