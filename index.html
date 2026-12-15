@@ -32,7 +32,7 @@ header>button:last-child{font-size:14px}
 .scene [fill="#b6e3ff"]{fill:color-mix(in srgb,var(--bg) 70%,white)}
 .scene [fill="#30568b"]{fill:color-mix(in srgb,var(--accent) 36%,#254e4c)}
 .scene [fill="#69c9dc"]{fill:color-mix(in srgb,var(--accent) 45%,#61bccc)}
-#originInput{display:block;width:100%;padding:13px 10px;background:white;border:1px solid var(--edge);border-radius:8px;font-size:16px}#choices{max-height:53dvh;overflow:auto;overflow-wrap:anywhere}.places{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.places button{overflow-wrap:anywhere}header button:last-child{max-width:104px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}h2,.line,.wide{overflow-wrap:anywhere}dialog:has(#originInput){margin-top:10dvh}#choices .cta{display:block;overflow-wrap:anywhere}@media(max-width:360px){header button:last-child{max-width:76px}}</style>
+#originInput{display:block;width:100%;padding:13px 10px;background:white;border:1px solid var(--edge);border-radius:8px;font-size:16px}#choices{max-height:53dvh;overflow:auto;overflow-wrap:anywhere}.places{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.places button{overflow-wrap:anywhere}header button:last-child{max-width:104px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}h2,.line,.wide{overflow-wrap:anywhere}dialog:has(#originInput){margin-top:10dvh}#choices .cta{display:block;overflow-wrap:anywhere}@media(max-width:360px){header button:last-child{max-width:76px}}.ideas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px 9px;margin:12px 0}.ideas button,.personal{text-align:left;font-size:14px;overflow-wrap:anywhere}.ideas svg{margin-bottom:7px;border-radius:7px}.ideas p,.personal p{font-size:12px;font-weight:400}.personal{flex:1}.ideaField{display:block;margin:18px 0 8px;font-weight:600}.ideaField output{float:right}#ideaName{border:1px solid var(--edge);padding:11px;width:100%;border-radius:8px;background:white;font-size:16px}.ideaTags label{padding:10px 0;position:relative;text-align:center;font-size:13px;border-radius:8px;background:white;border:1px solid var(--edge);cursor:pointer}.ideaTags input{opacity:0;position:absolute;inset:0;margin:0;width:100%;height:100%}.ideaTags label:has(:checked){background:var(--accent);color:var(--on)}.ideaTags label:focus-within{outline:2px solid var(--label)}dialog:has(#ideaForm){width:min(94vw,410px);padding:17px;max-height:92dvh}#ideaError{color:#a12d28}</style>
 <main><section class=screen></section></main><dialog></dialog><div id=note role=status></div>
 <dialog id="palette" aria-label="界面配色"></dialog><script>
 function scene(k=0){
@@ -145,7 +145,41 @@ paint(chosen)
 
 const mast=(a,b)=>`<header>${page?B('← 返回','go('+a+')',''):'<strong>ESCAPE.</strong>'}<small>${b}</small><button class="swatch" onclick="chooseTheme()">配色</button>${page?B('首页','go(0)',''):B((origin(s)||'选出发地')+'⌄','city()','')}</header>`
 
-function home(){return mast(0,'逃离计划')+`<div class=en>VOL. 01　/　WEEKEND GETAWAY</div><h1>这个周末，<br>逃去<i>哪儿？</i></h1><p>把目的地交给惊喜，把周末留给自己。</p><div class=hero>${scene()}<div class=stamp>ESCAPE<br>周末特快<br>★ 01 ★</div></div>${cta('开启逃离计划','start()')}<h3>本周旅行灵感　<i>〰</i></h3><div class=tiles>${['江南漫游','躲进山里','去看海'].map((x,i)=>B(scene(i+1)+x+' ↗','start('+[0,4,3][i]+')','')).join('')}</div>${nav()}`}
+const inspirations=[
+ ['江南漫游',[0],400,2,360,1],['躲进山里',[4],550,2,360,2],['去看海',[3],700,2,360,3],
+ ['老街寻味',[0,1],250,1,120,1],['湖畔放空',[3,5],450,2,180,3],['山野摄影',[2,4],650,2,240,2],
+ ['慢游小城',[0,5],750,3,300,1],['追光看海',[2,3],850,3,360,3],['近郊野餐',[4,5],300,1,90,2]]
+let myIdeas=get('escapeIdeas1'),expanded=false
+if(!Array.isArray(myIdeas))myIdeas=[]
+function ideaName(name){const el=document.createElement('span');el.textContent=name;return el.innerHTML}
+function ideaList(){
+ return R('<h3>旅行灵感</h3>',L('＋ 自定义','editIdea(-1)'))+
+ myIdeas.map(([name,t,b,n,h],i)=>'<div class="row line">'+B(ideaName(name)+'<p>'+n+' 天 · ¥'+b+' / 人 · '+h/60+' 小时内</p>','useIdea(myIdeas['+i+'])','personal')+L('编辑','editIdea('+i+')')+'</div>').join('')+
+ '<div class="ideas">'+inspirations.slice(0,expanded?9:3).map(([name,t,b,n,h,k],i)=>B(scene(k)+name+' ↗<p>'+n+' 天 · ¥'+b+'</p>','useIdea(inspirations['+i+'])','')).join('')+'</div>'+
+ B(expanded?'收起灵感 ↑':'查看全部 9 个灵感 ↓','expanded=!expanded;go(0,true)','link wide')
+}
+function useIdea([name,t,b,n,h]){Object.assign(s,{t:t.slice(),b,n,h});start()}
+function persistIdeas(){
+ try{localStorage.setItem('escapeIdeas1',JSON.stringify(myIdeas))}catch{tip('仅在本次浏览中保留')}
+ go(0,true)
+}
+function editIdea(index){
+ const [name,t,b,n,h]=myIdeas[index]||['',s.t,s.b,s.n,s.h]
+ const range=(id,label,min,max,step,value,scale,suffix)=>'<label class="ideaField">'+label+'<output>'+value/scale+suffix+'</output><input class="range" type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'" data-scale="'+scale+'" data-unit="'+suffix+'" oninput="this.previousElementSibling.textContent=this.value/this.dataset.scale+this.dataset.unit"></label>'
+ pop(index<0?'新建旅行灵感':'编辑旅行灵感','<form id="ideaForm"><input required maxlength="20" id="ideaName" aria-label="灵感名称" placeholder="例如，周日骑行看日落"><h3>旅行心情 <small>选 1 至 3 项</small></h3><div class="grid ideaTags">'+tags.map((x,i)=>'<label><input type="checkbox" value="'+i+'" '+(t.includes(i)?'checked':'')+'>'+x+'</label>').join('')+'</div><h3>留几天？</h3><div class="grid ideaTags">'+['当天往返','两天一夜','三天两夜'].map((x,i)=>'<label><input type="radio" name="days" value="'+(i+1)+'" '+(n===i+1?'checked':'')+'>'+x+'</label>').join('')+'</div>'+range('ideaB','人均预算',100,1500,50,b,1,' 元')+range('ideaH','单程最多',30,360,30,h,60,' 小时')+'<p role="alert" id="ideaError"></p><button class="cta">保存灵感 <b>↗</b></button></form>'+(index<0?'':L('删除灵感','removeIdea('+index+')')))
+ $('#ideaName').value=name
+ $('#ideaForm').onsubmit=e=>{
+ e.preventDefault()
+ const title=$('#ideaName').value.trim(),picked=Array.from(d.querySelectorAll('input[type=checkbox]:checked'),x=>Number(x.value))
+ let error=!title?'请填写灵感名称':myIdeas.some((x,i)=>i!==index&&x[0]===title)?'已有同名灵感，请换个名字':!picked.length||picked.length>3?'请选择 1 至 3 项心情':''
+ if(error){$('#ideaError').textContent=error;return}
+ const item=[title,picked,+$('#ideaB').value,+$('#ideaForm').elements.days.value,+$('#ideaH').value]
+ if(index<0)myIdeas.unshift(item);else myIdeas[index]=item
+ persistIdeas()
+ }
+}
+function removeIdea(i){d.close();pop('删除这条灵感？','<p>'+ideaName(myIdeas[i][0])+'</p>'+B('确认删除','myIdeas.splice('+i+',1);persistIdeas()','wide link'))}
+function home(){return mast(0,'逃离计划')+`<div class=en>VOL. 01　/　WEEKEND GETAWAY</div><h1>这个周末，<br>逃去<i>哪儿？</i></h1><p>把目的地交给惊喜，把周末留给自己。</p><div class=hero>${scene()}<div class=stamp>ESCAPE<br>周末特快<br>★ 01 ★</div></div>${cta('开启逃离计划','start()')}${ideaList()}${nav()}`}
 function start(i){if(s.n>3)s.n=2;delete s.route;delete s.id;seen=[];if(i!==undefined){s.t=[i];s.b=[400,400,400,700,550][i];s.h=360;s.n=2}go(1)}
 function grid(k,arr,values){return '<div class=grid>'+arr.map((x,i)=>B(x,k=='t'?'mood('+i+')':`s.${k}=${values?.[i]??i};go(1,true)`,'pill '+((k=='t'?s.t.includes(i):s[k]==(values?.[i]??i))?'on':''))).join('')+'</div>'}
 function mood(i){if(s.t.includes(i))s.t=s.t.filter(x=>x!=i);else if(s.t.length<3)s.t.push(i);else return tip('最多选三项心情');go(1,true)}
